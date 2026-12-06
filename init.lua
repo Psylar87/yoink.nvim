@@ -48,21 +48,18 @@ for _, module in ipairs { 'config.opts', 'config.mappings', 'config.lazy' } do
   safe_require(module)
 end
 
--- Open nvim-tree on empty start
+-- Open nvim-tree on startup, including when opening files
 if open_tree_on_start then
   vim.api.nvim_create_autocmd('VimEnter', {
     callback = function()
-      -- Only run when no file arguments were passed
-      if vim.fn.argc() == 0 then
-        vim.defer_fn(function()
-          local ok = pcall(function()
-            vim.cmd 'NvimTreeOpen'
-          end)
-          if ok then
-            vim.cmd 'wincmd p'
-          end
-        end, 100)
-      end
+      vim.defer_fn(function()
+        local ok = pcall(function()
+          vim.cmd 'NvimTreeOpen'
+        end)
+        if ok then
+          vim.cmd 'wincmd p'
+        end
+      end, 100)
     end,
   })
 end

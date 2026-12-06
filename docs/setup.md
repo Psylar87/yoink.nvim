@@ -117,7 +117,7 @@ Set these globals **before initialization**, for example with `nvim --cmd 'lua â
 |--------|-------------------|
 | `vim.g.have_nerd_font` | Disable font-dependent icons where supported; some decorative glyphs still need a Nerd Font |
 | `vim.g.yoink_images` | Disable image previews |
-| `vim.g.yoink_open_tree_on_start` | Skip the file tree on an empty start |
+| `vim.g.yoink_open_tree_on_start` | Skip automatically opening the file tree on startup |
 | `vim.g.yoink_notify_startup_time` | Disable the startup-time notification |
 
 - **Obsidian:** enabled only on macOS. Uses the iCloud `Dev` vault when available,
