@@ -1,7 +1,7 @@
 return {
   {
     'romgrk/barbar.nvim',
-    version = '*',
+    branch = 'master',
     dependencies = {
       'nvim-tree/nvim-web-devicons',
       'lewis6991/gitsigns.nvim',
