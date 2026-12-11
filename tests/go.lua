@@ -4,6 +4,7 @@ vim.opt.rtp:prepend(vim.fn.getcwd())
 local organize_imports = require('config.go').organize_imports
 local original_notify = vim.notify
 local warnings = {}
+---@diagnostic disable-next-line: duplicate-set-field
 vim.notify = function(message, level)
   assert(level == vim.log.levels.WARN)
   warnings[#warnings + 1] = message
@@ -15,7 +16,7 @@ local function main()
   vim.api.nvim_buf_set_lines(bufnr, 0, -1, false, { 'package main', '// 😀 obsolete' })
   -- The buffer being saved need not be the current buffer (for example, :wall).
   assert(vim.api.nvim_get_current_buf() ~= bufnr)
-  local uri = vim.uri_from_bufnr(bufnr)
+  local uri = vim.uri.from_buf(bufnr)
   local commands = {}
   local client = {
     attached_buffers = { [bufnr] = true },
@@ -79,15 +80,18 @@ local function main()
   end, 'Transport failure')
 
   warnings = {}
+  ---@diagnostic disable-next-line: duplicate-set-field
   client.request_sync = function()
     return { result = vim.NIL }
   end
   organize_imports(client, bufnr)
   assert(#warnings == 0, 'A null result means no actions')
 
+  ---@diagnostic disable-next-line: duplicate-set-field
   client.request_sync = function()
     return { result = { { title = 'Command error', command = 'gopls.error' } } }
   end
+  ---@diagnostic disable-next-line: duplicate-set-field
   client.exec_cmd = function(_, _, _, callback)
     callback { message = 'Command failure' }
   end
@@ -95,6 +99,7 @@ local function main()
   assert(#warnings == 1 and warnings[1]:find('Command failure', 1, true))
 
   warnings = {}
+  ---@diagnostic disable-next-line: duplicate-set-field
   client.exec_cmd = function() end
   organize_imports(client, bufnr)
   assert(#warnings == 1 and warnings[1]:find('command timed out', 1, true))
@@ -104,12 +109,14 @@ local function main()
   client.commands['gopls.error'] = function()
     local_command_ran = true
   end
+  ---@diagnostic disable-next-line: duplicate-set-field
   client.exec_cmd = function(_, command)
     client.commands[command.command]()
   end
   organize_imports(client, bufnr)
   assert(local_command_ran and #warnings == 0, 'Local handlers do not invoke a response callback')
 
+  ---@diagnostic disable-next-line: duplicate-set-field
   client.request_sync = function()
     error 'Detached or stopped clients must not receive requests'
   end
