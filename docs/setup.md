@@ -10,14 +10,14 @@ for Mason's isolated Debugpy environment.
 
 ### Install Neovim
 
-Use Neovim **0.11.3+**. The Mac configuration has been tested with **0.12.6**;
+Use Neovim **0.13.0+**. The Mac configuration has been tested with **0.13.0**;
 using the same release on Proxmox reduces version differences.
 
 If the packaged Neovim is too old, run these commands as the account that will use
 Neovim to install an official release under its home directory:
 
 ```sh
-NVIM_VERSION=v0.12.6
+NVIM_VERSION=v0.13.0
 case "$(uname -m)" in
   x86_64) NVIM_ARCH=x86_64 ;;
   aarch64|arm64) NVIM_ARCH=arm64 ;;

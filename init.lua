@@ -1,8 +1,8 @@
 -- Track startup time
 local startup_time = vim.fn.reltime()
 
-if vim.fn.has 'nvim-0.11.3' == 0 then
-  vim.notify('Yoink.nvim requires Neovim 0.11.3 or newer.', vim.log.levels.ERROR)
+if vim.fn.has 'nvim-0.13.0' == 0 then
+  vim.notify('Yoink.nvim requires Neovim 0.13.0 or newer.', vim.log.levels.ERROR)
   return
 end
 

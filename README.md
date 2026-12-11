@@ -17,7 +17,7 @@ A modular Neovim configuration for macOS and Linux over SSH, based on
 
 ## Requirements
 
-- **Neovim 0.11.3+**; tested on macOS with **0.12.6**.
+- **Neovim 0.13.0+**; tested on macOS with **0.13.0**.
 - Git, a C compiler, and Make for plugin installation/builds.
 - Node.js/npm and Python with venv support for Mason tools.
 - Go and Rust toolchains if you use those languages.
