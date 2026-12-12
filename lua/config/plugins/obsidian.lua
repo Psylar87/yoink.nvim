@@ -1,21 +1,33 @@
+local platform = require 'config.platform'
+local linux_vault
+if platform.is_linux then
+  local path = vim.env.OBSIDIAN_VAULT
+  if path and path ~= '' and vim.fn.isdirectory(path) == 1 then
+    linux_vault = vim.fn.fnamemodify(path, ':p')
+  end
+end
+
 local obsidian_config = {
   'obsidian-nvim/obsidian.nvim',
-  enabled = require('config.platform').is_mac,
+  enabled = platform.is_mac or linux_vault ~= nil,
   version = '*',
   ft = 'markdown',
   dependencies = {
     'nvim-lua/plenary.nvim',
   },
   opts = function()
-    local obsidian_path = vim.fs.joinpath(vim.env.HOME, 'Library/Mobile Documents/iCloud~md~obsidian/Documents/Dev/')
-    local fallback_path = vim.fs.joinpath(vim.fn.stdpath 'data', 'obsidian', 'Dev')
+    local obsidian_path = linux_vault
+    if platform.is_mac then
+      obsidian_path = vim.fs.joinpath(vim.env.HOME, 'Library/Mobile Documents/iCloud~md~obsidian/Documents/Dev/')
+      local fallback_path = vim.fs.joinpath(vim.fn.stdpath 'data', 'obsidian', 'Dev')
 
-    if vim.fn.isdirectory(obsidian_path) == 0 then
-      vim.notify('Obsidian iCloud path unavailable, using local fallback vault', vim.log.levels.WARN)
-      if not vim.uv.fs_stat(fallback_path) then
-        pcall(vim.fn.mkdir, fallback_path, 'p')
+      if vim.fn.isdirectory(obsidian_path) == 0 then
+        vim.notify('Obsidian iCloud path unavailable, using local fallback vault', vim.log.levels.WARN)
+        if not vim.uv.fs_stat(fallback_path) then
+          pcall(vim.fn.mkdir, fallback_path, 'p')
+        end
+        obsidian_path = fallback_path
       end
-      obsidian_path = fallback_path
     end
 
     return {
